@@ -1,1 +1,1378 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Kishi Manufaktur Indonesia </title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#E60012',
+              darkred: '#B8000E',
+              dark: '#111827',
+              gray: '#F4F5F7',
+              accent: '#2563EB'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Custom Transitions */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Submenu Hover Dropdown Smooth Effect */
+    .dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease-in-out;
+    }
+    .group:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-gray-900 text-white dark:bg-white dark:text-gray-900 px-6 py-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
+    <i data-lucide="info" class="w-5 h-5 text-brand-red"></i>
+    <span id="toast-message" class="text-sm font-semibold">Pesan berhasil dikirim!</span>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-brand-red text-white text-xs font-semibold py-2 px-4 flex justify-between items-center">
+    <div class="container mx-auto flex justify-between items-center">
+      <span>PT KISHI MANUFAKTUR INDONESIA </span>
+      <div class="flex items-center space-x-4">
+        <button id="theme-toggle" onclick="toggleTheme()" class="hover:text-gray-200 flex items-center space-x-1 text-xs">
+          <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-3.5 h-3.5 block dark:hidden"></i>
+          <span class="hidden sm:inline">Mode Tampilan</span>
+        </button>
+        <span class="text-white/40">|</span>
+        <button onclick="changeLanguage('ID')" class="font-bold underline">ID</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Header / Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-sm">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+       <a href="#" onclick="switchTab('home'); return false;" class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+  <div id="companyLogo" class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-transparent shadow-sm shrink-0">
+    <img src="https://cdn.corenexis.com/f/zzxoNVxq.png" alt="Logo PT Kishi Manufaktur Indonesia" class="w-full h-full object-cover"/>
+  </div>
+  <div class="leading-tight min-w-0">
+    <span class="font-extrabold text-xs sm:text-base lg:text-lg tracking-tight block truncate">PT KISHI MANUFAKTUR INDONESIA</span>
+    <span class="text-[9px] sm:text-[11px] font-bold text-brand-red tracking-wide block truncate mt-0.5">
+      MACHINING • JIG INSPECTION • JIG WELDING • CF • PABRIKASI • DIES • MOLD • STAMPING
+    </span>
+  </div>
+</a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-gray-700 dark:text-gray-300">
+          
+          <!-- Corporate -->
+          <div class="relative group py-6">
+            <button class="hover:text-brand-red flex items-center space-x-1 py-1">
+              <span>Corporate</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="dropdown-menu absolute top-full left-0 w-64 bg-white dark:bg-gray-800 shadow-xl rounded-xl border border-gray-100 dark:border-gray-700 py-3">
+              <a href="#" onclick="switchTab('corporate-values')" class="block px-5 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-brand-red">Visi & Misi Perusahaan</a>
+              <a href="#" onclick="switchTab('executive-board')" class="block px-5 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-brand-red">Executive Board</a>
+            </div>
+          </div>
+
+          <!-- Manufacturing -->
+          <div class="relative group py-6">
+            <button class="hover:text-brand-red flex items-center space-x-1 py-1">
+              <span>Manufacturing</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="dropdown-menu absolute top-full left-0 w-64 bg-white dark:bg-gray-800 shadow-xl rounded-xl border border-gray-100 dark:border-gray-700 py-3">
+              <a href="#" onclick="switchTab('product-showcase')" class="block px-5 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-brand-red font-bold text-brand-red">Showcase Produk</a>
+              <a href="#" onclick="switchTab('factory-facilities')" class="block px-5 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-brand-red">Fasilitas Pabrik</a>
+            </div>
+          </div>
+
+          <!-- Hubungi Kami -->
+          <a href="#" onclick="switchTab('contact-us')" class="bg-brand-red hover:bg-brand-darkred text-white px-6 py-2.5 rounded-full font-bold shadow-md transition-all flex items-center space-x-2">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span>Hubungi Kami</span>
+          </a>
+        </nav>
+
+        <!-- Search & Mobile Menu Trigger -->
+        <div class="flex items-center space-x-3">
+          <button onclick="openSearchModal()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full text-gray-600 dark:text-gray-300">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full text-gray-600 dark:text-gray-300">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden lg:hidden">
+    <div class="bg-white dark:bg-gray-900 w-4/5 max-w-sm h-full p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-8">
+        <span class="font-bold text-xl text-brand-red">PT KISHI MANUFAKTUR</span>
+        <button onclick="toggleMobileMenu()"><i data-lucide="x" class="w-6 h-6"></i></button>
+      </div>
+      <div class="space-y-4 font-semibold text-gray-800 dark:text-gray-200">
+        <a href="#" onclick="switchTab('home'); toggleMobileMenu();" class="block py-2 border-b">Home</a>
+        <a href="#" onclick="switchTab('product-showcase'); toggleMobileMenu();" class="block py-2 border-b">Showcase Produk</a>
+        <a href="#" onclick="switchTab('corporate-values'); toggleMobileMenu();" class="block py-2 border-b">VISI & MISI Perusahaan</a>
+        <a href="#" onclick="switchTab('executive-board'); toggleMobileMenu();" class="block py-2 border-b">Executive Board</a>
+        <a href="#" onclick="switchTab('factory-facilities'); toggleMobileMenu();" class="block py-2 border-b">Fasilitas Pabrik</a>
+        <a href="#" onclick="switchTab('contact-us'); toggleMobileMenu();" class="block py-2.5 bg-brand-red text-white text-center rounded-xl font-bold mt-4">Hubungi Kami</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 w-full max-w-2xl rounded-2xl p-6 shadow-2xl relative">
+      <button onclick="closeSearchModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 dark:hover:text-white">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <h3 class="text-xl font-bold mb-4 flex items-center space-x-2">
+        <i data-lucide="search" class="w-5 h-5 text-brand-red"></i>
+        <span>Pencarian Situs PT Kishi Manufaktur Indonesia</span>
+      </h3>
+      <input type="text" id="search-input" onkeyup="handleSearch(event)" placeholder="Ketik kata kunci: Stamping, Jig Welding, Inspection Jig, CF, Produk..." class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-red">
+      <div id="search-results" class="mt-4 space-y-2 max-h-60 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="min-h-screen">
+
+    <!-- TAB 1: HOME PAGE -->
+    <div id="home" class="tab-content active">
+      
+      <!-- HERO BANNER SLIDER -->
+      <section class="relative bg-gray-900 text-white overflow-hidden">
+        <div id="hero-slider" class="relative h-[550px] lg:h-[650px]">
+          
+          <!-- Slide 1 -->
+          <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100 flex items-center">
+            <img src="https://cdn.corenexis.com/f/FZpA7xzv.jpeg" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Kishi Manufaktur">
+            <div class="container mx-auto px-6 lg:px-12 relative z-10">
+              <div class="max-w-2xl space-y-6">
+                <span class="inline-block bg-brand-red text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Precision Manufacturing</span>
+                <h1 class="text-4xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                  Inovasi Presisi, <span class="text-brand-red">Membangun Masa Depan</span> Otomotif
+                </h1>
+                <p class="text-lg text-gray-200">
+                 PT Kishi Manufaktur Indonesia menghadirkan standar tertinggi dalam presisi komponen otomotif melalui kolaborasi erat, keahlian mendalam, dan inovasi teknologi berkelanjutan.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                  <button onclick="switchTab('product-showcase')" class="bg-brand-red hover:bg-brand-darkred text-white px-8 py-3.5 rounded-full font-bold shadow-lg transition-all flex items-center space-x-2">
+                    <span>Lihat Komponen</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                  </button>
+                  <button onclick="switchTab('factory-facilities')" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3.5 rounded-full font-bold backdrop-blur-md transition-all">
+                    Fasilitas Pabrik
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="slide absolute inset-0 transition-opacity duration-700 opacity-0 flex items-center">
+            <img src="https://cdn.corenexis.com/f/ot1rQeB2.png" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Automotive Tech">
+            <div class="container mx-auto px-6 lg:px-12 relative z-10">
+              <div class="max-w-2xl space-y-6">
+                <span class="inline-block bg-blue-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Industri Standard</span>
+                <h1 class="text-4xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                  Mitra Manufaktur Terpercaya untuk Pertumbuhan Industri
+                </h1>
+                <p class="text-lg text-gray-200">
+                  Sistem operasi mesin terintegrasi dan otomatisasi tingkat lanjut memastikan setiap komponen memiliki daya tahan, kekuatan struktur, dan akurasi mikrometer yang sempurna.
+                </p>
+                <button onclick="switchTab('product-showcase')" class="bg-brand-red hover:bg-brand-darkred text-white px-8 py-3.5 rounded-full font-bold shadow-lg">
+                  Pelajari Selengkapnya
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Slider Navigation Dots -->
+        <div class="absolute bottom-8 right-8 z-20 flex space-x-3">
+          <button onclick="prevSlide()" class="p-3 bg-white/20 hover:bg-white/40 rounded-full backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+          <button onclick="nextSlide()" class="p-3 bg-white/20 hover:bg-white/40 rounded-full backdrop-blur-md"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+        </div>
+      </section>
+
+      <!-- FEATURED PRODUCTS PREVIEW -->
+      <section class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+          <div class="flex justify-between items-end mb-12">
+            <div>
+              <h2 class="text-3xl font-extrabold tracking-tight">Kategori Produk Unggulan</h2>
+              <p class="text-gray-500 dark:text-gray-400 mt-2">Dibuat dengan teknologi presisi tingkat tinggi</p>
+            </div>
+            <button onclick="switchTab('product-showcase')" class="text-brand-red font-bold hover:underline flex items-center space-x-2">
+              <span>Lihat Semua Produk </span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group hover:-translate-y-2 transition-all duration-300">
+              <img src="https://cdn.corenexis.com/f/c9xw6pcY.png" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" alt="Body Stamping">
+              <div class="p-6">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-wider">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">BRKT IMP-65</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Dengan jenis material YSH270C/1S10</p>
+                <button onclick="switchTab('product-showcase')" class="mt-4 text-sm font-bold text-brand-red hover:underline flex items-center space-x-1">
+                  <span>Lihat Spesifikasi</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group hover:-translate-y-2 transition-all duration-300">
+              <img src="https://cdn.corenexis.com/f/Emfu5g6h.jpg" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" alt="Die Casting">
+              <div class="p-6">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-wider">DIE-CASTING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Precision Cam Die</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Blok silinder aluminium ringan dengan pendinginan optimal dan tahan tekanan tinggi.</p>
+                <button onclick="switchTab('product-showcase')" class="mt-4 text-sm font-bold text-brand-red hover:underline flex items-center space-x-1">
+                  <span>Lihat Spesifikasi</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group hover:-translate-y-2 transition-all duration-300">
+              <img src="https://cdn.corenexis.com/f/8ku8KF7q.png" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" alt="Checking Fixture">
+              <div class="p-6">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-wider">CF DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Structural Body Bracket</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat ukur inspeksi kualitas presisi tinggi dengan sistem referensi datum ganda untuk memastikan akurasi dimensi komponen.</p>
+                <button onclick="switchTab('product-showcase')" class="mt-4 text-sm font-bold text-brand-red hover:underline flex items-center space-x-1">
+                  <span>Lihat Spesifikasi</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- TAB 2: PRODUCT SHOWCASE (44 PRODUK: 12 STAMPING, 16 DIE-CASTING, 5 CF, 5 JIG WELDING, 6 INSPECTION JIG) -->
+    <div id="product-showcase" class="tab-content py-16">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-brand-red font-bold uppercase tracking-widest text-xs">Katalog Manufaktur Presisi</span>
+          <h1 class="text-4xl font-extrabold mt-2 mb-4">Produk Unggulan PT Kishi Manufaktur Indonesia</h1>
+          <p class="text-gray-500 dark:text-gray-400">Seluruh komponen diproduksi menggunakan mesin presisi tinggi berteknologi otomatisasi Industri.</p>
+        </div>
+
+        <!-- Product Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+          <button onclick="filterProducts('all', this)" class="filter-btn px-5 py-2 rounded-full font-bold text-sm bg-brand-red text-white transition-all">Semua Produk </button>
+          <button onclick="filterProducts('stamping', this)" class="filter-btn px-5 py-2 rounded-full font-bold text-sm bg-gray-200 dark:bg-gray-700 hover:bg-brand-red hover:text-white transition-all">Metal Stamping </button>
+          <button onclick="filterProducts('diecasting', this)" class="filter-btn px-5 py-2 rounded-full font-bold text-sm bg-gray-200 dark:bg-gray-700 hover:bg-brand-red hover:text-white transition-all">Die-Casting </button>
+          <button onclick="filterProducts('ev', this)" class="filter-btn px-5 py-2 rounded-full font-bold text-sm bg-gray-200 dark:bg-gray-700 hover:bg-brand-red hover:text-white transition-all">CF </button>
+          <button onclick="filterProducts('jigwelding', this)" class="filter-btn px-5 py-2 rounded-full font-bold text-sm bg-gray-200 dark:bg-gray-700 hover:bg-brand-red hover:text-white transition-all">Jig Welding </button>
+          <button onclick="filterProducts('inspectionjig', this)" class="filter-btn px-5 py-2 rounded-full font-bold text-sm bg-gray-200 dark:bg-gray-700 hover:bg-brand-red hover:text-white transition-all">Inspection Jig </button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid md:grid-cols-3 gap-8">
+          
+          <!-- ================= METAL STAMPING (12 PRODUK) ================= -->
+
+          <!-- Stamping 1 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/c9xw6pcY.png" class="w-full h-56 object-cover" alt="Body Stamping">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">BRKT IMP-65</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('BRKT IMP-65', 'METAL STAMPING DIVISION', 'YSH270C/1S10', '79, T1,6mm', 'https://cdn.corenexis.com/f/c9xw6pcY.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 2 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/WkPOhtty.png" class="w-full h-56 object-cover" alt="Precision Engine Mounting Bracket">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">BRKT IMP-43/22</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('BRKT IMP-43/22', 'METAL STAMPING DIVISION', 'YSH270C/1S10', '79, T 1,6mm', 'https://cdn.corenexis.com/f/WkPOhtty.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 3 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/wAluYE8q.png" class="w-full h-56 object-cover" alt="Heavy-Duty Stamping Die Set">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">BRKT IMP-16 </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('BRKT IMP-16 ', 'METAL STAMPING DIVISION', 'YSH270C/1S10', '79, T 1,6mm', 'https://cdn.corenexis.com/f/wAluYE8q.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 4 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/na9uFLng.png" class="w-full h-56 object-cover" alt="Crossmember Forming & Piercing Die">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">3M0X</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('3M0X', 'METAL STAMPING DIVISION', 'Hot-Rolled Steel Sheet', '± 0.02 mm', 'https://cdn.corenexis.com/f/na9uFLng.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 5 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/eR1tG9jS.png" class="w-full h-56 object-cover" alt="Upper Stamping Die Set">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">GOLF CAR</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('GOLF CAR', 'METAL STAMPING DIVISION', 'SPCC ', 'T 1,6mm', 'https://cdn.corenexis.com/f/eR1tG9jS.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+
+          <!-- Stamping 6 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/UT9K34Gr.png" class="w-full h-56 object-cover" alt="CNC Machined Cavity Forming Die Plate">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">BRKT TAIL LIGHT</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('BRKT TAIL LIGHT', 'METAL STAMPING DIVISION', 'YSH270 C/P', '16X169X1219', 'https://cdn.corenexis.com/f/UT9K34Gr.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 7 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/E5Nd4cTW.png" class="w-full h-56 object-cover" alt="Heavy-Duty Stamping Press Die Set">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">STAY RECTIFIER</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('STAY RECTIFIER', 'METAL STAMPING DIVISION', 'YSH270 C/P', '16X169X1219', 'https://cdn.corenexis.com/f/E5Nd4cTW.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 8 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/gg7NrjDs.png" class="w-full h-56 object-cover" alt="Precision Blanking & Piercing Die">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">WASHER SPECIAL</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('WASHER SPECIAL', 'METAL STAMPING DIVISION', 'YSH270 C/P', '16X169X1219', 'https://cdn.corenexis.com/f/gg7NrjDs.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 9 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/cFMJSLqn.png" class="w-full h-56 object-cover" alt="Chassis Reinforcement Stamping Part">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">3M0X</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('3M0X', 'METAL STAMPING DIVISION', 'High-Tensile Steel SPFC 590 / 980', '± 0.02 mm', 'https://cdn.corenexis.com/f/cFMJSLqn.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 10 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/QJ4vw6FB.png" class="w-full h-56 object-cover" alt="Deep Drawing Forming Die">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">SUPPORT GOVERNER</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('SUPPORT GOVERNER', 'METAL STAMPING DIVISION', 'Alloy Cast Iron FC300 / SKD11 Insert', '± 0.02 mm', 'https://cdn.corenexis.com/f/QJ4vw6FB.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 11 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/cq2QQ7cq.png" class="w-full h-56 object-cover" alt="Trimming & Flanging Press Die">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">BRACKET YTB</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('BRACKET YTB', 'METAL STAMPING DIVISION', 'Hardened Tool Steel SKD11 / S45C', '± 0.015 mm', 'https://cdn.corenexis.com/f/cq2QQ7cq.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Stamping 12 -->
+          <div class="product-item stamping bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/5ypodoso.png" class="w-full h-56 object-cover" alt="Suspension Arm Stamped Bracket">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">METAL STAMPING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">KICK STAND</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"></p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('KICK STAND', 'METAL STAMPING DIVISION', 'Structural Steel SAPH440 / SPFH590', '± 0.02 mm', 'https://cdn.corenexis.com/f/5ypodoso.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= DIE-CASTING (16 PRODUK) ================= -->
+
+          <!-- Die-Casting 1 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/Emfu5g6h.jpg" class="w-full h-56 object-cover" alt="Precision Cam Die">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-CASTING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Precision Cam Die</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Blok silinder aluminium ringan dengan pendinginan optimal dan tahan tekanan tinggi.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Precision Cam Die', 'DIE-CASTING DIVISION', 'Aluminum Alloy ADC12', '± 0.005 mm', 'https://cdn.corenexis.com/f/Emfu5g6h.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 2 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/x2CnZNAC.jpg" class="w-full h-56 object-cover" alt="Die Steel">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-CASTING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Precision Engine Mounting Bracket</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Braket penopang mesin berbahan baja berkekuatan ekstra penahan getaran halus.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Precision Engine Mounting Bracket', 'DIE-CASTING DIVISION', 'Aluminum Alloy ADC12', '± 0.005 mm', 'https://cdn.corenexis.com/f/x2CnZNAC.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 3 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/AX8F8XSS.png" class="w-full h-56 object-cover" alt="Crossmember Forming & Piercing Die">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-CASTING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Crossmember Forming & Piercing Die</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Cetakan stamping tugas berat (heavy-duty forming & piercing die) yang dilengkapi empat guide post presisi untuk mencetak dan melubangi komponen penguat rangka serta sasis otomotif secara konsisten.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Crossmember Forming & Piercing Die', 'DIE-CASTING DIVISION', 'Aluminum Alloy ADC12 / SKD61', '± 0.02 mm', 'https://cdn.corenexis.com/f/AX8F8XSS.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+        
+          <!-- Die-Casting 7 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/Ztw5PGTL.jpg" class="w-full h-56 object-cover" alt="Crossmember Forming & Piercing Die">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-COMPOUND DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Bending Reflektor Upper</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Cetakan penekuk presisi tinggi (bending die) yang dirancang khusus untuk membentuk komponen lembaran logam pada bagian reflektor dan panel bodi kendaraan dengan tingkat akurasi mikrometer.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Bending Reflektor Upper', 'DIE-COMPOUND DIVISION', 'Hot-Rolled Steel Sheet', '± 0.015 mm', 'https://cdn.corenexis.com/f/WNj7PNkp.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 8 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src=" https://cdn.corenexis.com/f/SHs6MB8k.png" class="w-full h-56 object-cover" alt="Precision Slide Core & Ejector Pin System">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-COMPOUND DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Reflector Housing Die-Casting Core  </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Inti cetakan pengecoran presisi (die-casting core) untuk memproduksi komponen rumah reflektor lampu kendaraan berbahan paduan aluminium dengan permukaan mulus dan bebas porositas.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Reflector Housing Die-Casting Core', 'DIE-COMPOUND DIVISION', 'Aluminum Alloy', '± 0.02 mm', 'https://cdn.corenexis.com/f/SHs6MB8k.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 9 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/7T9CmQAZ.jpg" class="w-full h-56 object-cover" alt="High-Pressure Aluminium Die-Casting Cavity">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-COMPOUND DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Compound Die Assembly</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Cetakan stamping presisi dengan guide post kokoh dan die insert baja perkakas untuk memotong serta membentuk komponen logam otomotif secara akurat.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Compound  Die Assembly', 'DIE-COMPOUND DIVISION', 'Tool Steel SKD11 / S50C Die Plate', '± 0.015 mm', 'https://cdn.corenexis.com/f/7T9CmQAZ.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 10 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/fUmoNZOv.png" class="w-full h-56 object-cover" alt="Precision Die-Casting Core Insert">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-PROGRESSIVE DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Multi-Stage Progressive Stamping Die</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Cetakan progressive stamping multi-tahap berpresisi tinggi yang mengintegrasikan proses pelubangan (piercing), pemotongan (blanking), dan pembentukan (forming) komponen logam otomotif dalam satu siklus produksi berkecepatan tinggi.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Multi-Stage Progressive Stamping Die', 'DIE-PROGRESSIVE DIVISION', 'Tool Steel SKD11 / S50C Die Plate', '± 0.015 mm', 'https://cdn.corenexis.com/f/fUmoNZOv.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 11 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/Otm3AAsd.jpeg" class="w-full h-56 object-cover" alt="Multi-Cavity Die-Casting Mold Base">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-PROGRESSIVE DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Dual-Cavity Progressive Die</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Cetakan progressive stamping ganda (2-out) berpresisi tinggi yang mengintegrasikan proses pelubangan (piercing), pemotongan (blanking), dan pembentukan (forming) komponen logam secara simultan dan akurat.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Dual-Cavity Progressive Die', 'DIE-PROGRESSIVE DIVISION', 'Tool Steel SKD11 / S50C Die Plate', '± 0.015 mm', 'https://cdn.corenexis.com/f/Otm3AAsd.jpeg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 12 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/kEXlqHpX.jpg" class="w-full h-56 object-cover" alt="Aluminium Housing Die-Casting Part">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-PROGRESSIVE DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Multi-Stage Progressive Die</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Cetakan progressive stamping multi-stasiun berpresisi tinggi yang mengintegrasikan proses pelubangan (piercing), pemotongan (blanking), dan pembentukan (forming) komponen logam secara kontinu dan akurat.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Multi-Stage Progressive Die', 'DIE-PROGRESSIVE DIVISION', 'Tool Steel SKD11 / S50C Die Set', '± 0.015 mm', 'https://cdn.corenexis.com/f/kEXlqHpX.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 13 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/hJIBlM5d.jpg" class="w-full h-56 object-cover" alt="Slide Core & Ejector Die Assembly">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-TANDEM DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Die Steel </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Plat pemikul beban utama sasis mobil dengan tingkat kekuatan tarik hingga 980 MPa.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Slide Core & Ejector Die Assembly', 'DIE-CASTING DIVISION', 'H13 / SKD61 Tool Steel', '± 0.01 mm', 'https://cdn.corenexis.com/f/fUmoNZOv.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 14 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/xVqerTsk.jpg" class="w-full h-56 object-cover" alt="Transmission Cover Die-Casting">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-TANDEM DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Tandem Forming</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Tandem stamping die presisi berkonstruksi steel die set dengan dua guide pillar utama, stopper silinder merah, dan locator kuning untuk membentuk kontur komponen sheet metal secara akurat.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Tandem Forming', 'DIE-TANDEM DIVISION', 'SKD11 / DC53 (hardened tool steel dengan surface coating)', '± 0.05 mm', 'https://cdn.corenexis.com/f/xVqerTsk.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Die-Casting 15 -->
+          <div class="product-item diecasting bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/K98XMCO4.jpeg" class="w-full h-56 object-cover" alt="Precision Cooling Die-Casting Block">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">DIE-TANDEM DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Tandem Trimming & Piercing Die</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Die lini tandem untuk merapikan tepi dan melubangi pelat hasil forming sebelum lanjut ke tahap berikutnya.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Tandem Trimming & Piercing Die', 'DIE-TANDEM DIVISION', 'Insert SKD11, shoe S45C/SS400, bushing & pin SUJ2', '± 0.05 mm', 'https://cdn.corenexis.com/f/K98XMCO4.jpeg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+         
+
+          <!-- ================= CF / CHECKING FIXTURE (5 PRODUK) ================= -->
+
+          <!-- CF 1 -->
+          <div class="product-item ev bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/8ku8KF7q.png" class="w-full h-56 object-cover" alt="Precision Checking Fixture">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">CF DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Precision Checking Fixture</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat ukur inspeksi kualitas presisi tinggi dengan sistem referensi datum ganda untuk memastikan akurasi dimensi komponen.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Precision Checking Fixture', 'CF DIVISION', 'High-Tensile Steel 980MPa', '± 0.01 mm', 'https://cdn.corenexis.com/f/8ku8KF7q.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- CF 2 -->
+          <div class="product-item ev bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/s8euPVrF.png" class="w-full h-56 object-cover" alt="Structural Body Bracket">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">CF DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Structural Body Bracket</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat bantu inspeksi kualitas checking fixture dengan sistem Pin Lock dan indikator toleransi permukaan flush & gap.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Structural Body Bracket', 'CF DIVISION', 'High Thermal Conductivity Aluminum', '± 0.01 mm', 'https://cdn.corenexis.com/f/s8euPVrF.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- CF 3 -->
+          <div class="product-item ev bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/Qx2r984r.png" class="w-full h-56 object-cover" alt="Automotive Body Checking Fixture">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">CF DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Automotive Body Checking Fixture</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Meja checking fixture presisi tinggi yang dirancang khusus untuk menguji akurasi dimensi, kontur, dan posisi lubang pada komponen bodi kendaraan guna memastikan standar kualitas zero-defect.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Automotive Body Checking Fixture', 'CF DIVISION', 'Aluminium Plate / Resin Tooling Board / Steel Frame', '± 0.01 mm', 'https://cdn.corenexis.com/f/Qx2r984r.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- CF 4 -->
+          <div class="product-item ev bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/7WhmzLPA.png" class="w-full h-56 object-cover" alt="Component Inspection Jig with Toggle Clamp">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">CF DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Component Inspection Jig with Toggle Clamp</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat ukur dan periksa presisi tinggi yang dilengkapi sistem penjepit cepat (toggle clamp) untuk memastikan akurasi posisi, kontur, serta dimensi komponen otomotif sesuai standar kualitas zero-defect.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Component Inspection Jig with Toggle Clamp', 'CF DIVISION', 'Tooling Board / Steel Base / MISUMI Toggle Clamp', '± 0.01 mm', 'https://cdn.corenexis.com/f/7WhmzLPA.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- CF 5 -->
+          <div class="product-item ev bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/OM0DpKbR.png" class="w-full h-56 object-cover" alt="Vertical Body Panel Checking Fixture">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">CF DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Vertical Body Panel Checking Fixture</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat ukur inspeksi presisi berprofil vertikal yang dilengkapi garis referensi kontur 3D, dual-spindle toggle clamp, dan check pin terkalibrasi untuk memastikan akurasi bentuk lekukan serta posisi lubang komponen bodi kendaraan.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Vertical Body Panel Checking Fixture', 'CF DIVISION', 'Polyurethane Tooling Board / Anodized Aluminium Base', '± 0.01 mm', 'https://cdn.corenexis.com/f/OM0DpKbR.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= JIG WELDING (5 PRODUK) ================= -->
+
+          <!-- Jig Welding 1 -->
+          <div class="product-item jigwelding bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/cVFYgoCb.jpeg" class="w-full h-56 object-cover" alt="Spot Welding Jig Assembly">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">JIG WELDING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Copper-Jaw Welding Jig Assembly</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Jig pengelasan presisi dengan blok penjepit tembaga dan toggle clamp kokoh untuk menahan serta menjaga akurasi posisi komponen logam selama proses welding.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Copper-Jaw Welding Jig Assembly', 'JIG WELDING DIVISION', 'Steel Base Frame / Copper Block / Toggle Clamp', '± 0.02 mm', 'https://cdn.corenexis.com/f/cVFYgoCb.jpeg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Jig Welding 2 -->
+          <div class="product-item jigwelding bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/hizPel97.jpg" class="w-full h-56 object-cover" alt="CO2 / MIG Arc Welding Fixture">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">JIG WELDING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Dual Vertical Column Welding Jig</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Jig pengelasan presisi berkolom vertikal ganda di atas meja beroda, dilengkapi multi-toggle clamp dan locator tahan panas untuk mengunci posisi komponen secara akurat selama proses welding.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Dual Vertical Column Welding Jig', 'JIG WELDING DIVISION', 'Heat-Resistant Tooling Board / Steel Frame / Toggle Clamp', '± 0.02 mm', 'https://cdn.corenexis.com/f/hizPel97.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Jig Welding 3 -->
+          <div class="product-item jigwelding bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/CDx01Yde.jpeg" class="w-full h-56 object-cover" alt="Pneumatic Clamping Welding Jig">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">JIG WELDING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Motorized Rotary Trunnion Welding Jig</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Jig pengelasan presisi dengan sistem poros putar (rotary trunnion) bermotor, multi-toggle clamp, dan blok datum tembaga untuk memudahkan akses pengelasan komponen sub-assembly otomotif dari berbagai sudut secara akurat.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Motorized Rotary Trunnion Welding Jig', 'JIG WELDING DIVISION', 'Structural Steel Frame / Yellow-Chromated Base Plate / Copper Block / Heavy-Duty Toggle Clamp', '± 0.02 mm', 'https://cdn.corenexis.com/f/CDx01Yde.jpeg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Jig Welding 4 -->
+          <div class="product-item jigwelding bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/NbNE5h8i.png" class="w-full h-56 object-cover" alt="Sub-Assembly Chassis Welding Jig">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">JIG WELDING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Pneumatic Sensor Inspection Jig (Exhaust Assembly)</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat inspeksi dimensi otomatis (checking fixture) berpenggerak pneumatik yang dilengkapi sensor posisi presisi dan panel indikator OK/NG untuk memverifikasi keakuratan kontur, flensa, serta dudukan komponen exhaust otomotif secara cepat dan zero-defect.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Pneumatic Sensor Inspection Jig (Exhaust Assembly)', 'JIG WELDING DIVISION', 'Steel Base Plate (Yellow Chromate) / Pneumatic Cylinder / Precision Sensor Unit', '± 0.01 mm', 'https://cdn.corenexis.com/f/NbNE5h8i.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Jig Welding 5 -->
+          <div class="product-item jigwelding bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/PnDKJTVK.png" class="w-full h-56 object-cover" alt="Dual Push-Pull Clamp Welding Fixture">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">JIG WELDING DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Dual Push-Pull Clamp Welding Fixture</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Perangkat jig welding berkonstruksi baja presisi di atas pelat dasar tebal, dilengkapi dual push-pull toggle clamp, locating pin, dan blok penahan kokoh untuk mengunci serta menjaga akurasi posisi komponen logam selama proses pengelasan dan perakitan.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Dual Push-Pull Clamp Welding Fixture', 'JIG WELDING DIVISION', 'Machined Steel Base Plate / Hardened Locating Pin / Heavy-Duty Push-Pull Toggle Clamp', '± 0.02 mm', 'https://cdn.corenexis.com/f/PnDKJTVK.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= INSPECTION JIG (6 PRODUK) ================= -->
+
+          <!-- Inspection Jig 1 -->
+          <div class="product-item inspectionjig bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/Um3K336m.jpg" class="w-full h-56 object-cover" alt="Go / No-Go Pin & Hole Inspection Jig">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">INSPECTION JIG DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Portable Panel Inspection Jig</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat inspeksi kualitas portabel (checking fixture) berpelat presisi yang dilengkapi toggle clamp, blok datum, dan check pin terkalibrasi untuk memverifikasi akurasi dimensi serta posisi lubang komponen panel otomotif secara praktis dan zero-defect.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Portable Panel Inspection Jig', 'INSPECTION JIG DIVISION', 'Anodized Steel / Tooling Plate / Toggle Clamp / Check Pin', '± 0.001 mm', 'https://cdn.corenexis.com/f/Um3K336m.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Inspection Jig 2 -->
+          <div class="product-item inspectionjig bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/3E355YLE.jpg" class="w-full h-56 object-cover" alt="Dial Indicator Flush & Gap Inspection Jig">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">INSPECTION JIG DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Compact Pin & Datum</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400"> Alat inspeksi kualitas portabel berpresisi tinggi yang dilengkapi toggle clamp, stepped check pin terkalibrasi, dan blok datum untuk memeriksa akurasi posisi lubang, step, serta dimensi komponen secara cepat dan akurat.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Compact Pin & Datum', 'INSPECTION JIG DIVISION', 'Black-Oxide / Anodized Steel Base / Hardened Check Pin / Toggle Clamp', '± 0.001 mm', 'https://cdn.corenexis.com/f/3E355YLE.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Inspection Jig 3 -->
+          <div class="product-item inspectionjig bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/29s6nVyv.jpg" class="w-full h-56 object-cover" alt="Multi-Datum Stamping Part Inspection Jig">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">INSPECTION JIG DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Portable Stay Inspection Jig with Gauge Pin</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat inspeksi kualitas portabel berpresisi tinggi yang dilengkapi toggle clamp, blok datum, dan knurled check pin terkalibrasi untuk memverifikasi posisi lubang, sudut, serta dimensi komponen stay secara cepat dan akurat.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Portable Stay Inspection Jig with Gauge Pin', 'INSPECTION JIG DIVISION', 'Anodized Steel Base / Hardened Check Pin / Toggle Clamp', '± 0.01 mm', 'https://cdn.corenexis.com/f/29s6nVyv.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Inspection Jig 4 -->
+          <div class="product-item inspectionjig bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/z610xjpF.jpg" class="w-full h-56 object-cover" alt="Angled Locator & Datum Rail">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">INSPECTION JIG DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Angled Locator & Datum Rail</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat inspeksi kualitas portabel berpresisi tinggi yang dilengkapi dual toggle clamp, blok locator bersudut, dan rel datum untuk memeriksa keselarasan posisi, sudut, serta dimensi komponen secara akurat dan zero-defect.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Angled Locator & Datum Rail', 'INSPECTION JIG DIVISION', 'Anodized Steel Base / Hardened Datum Block / Toggle Clamp', '± 0.01 mm', 'https://cdn.corenexis.com/f/z610xjpF.jpg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Inspection Jig 5 -->
+          <div class="product-item inspectionjig bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/Ff7Lb8dl.jpeg" class="w-full h-56 object-cover" alt="Plate & Fitting Inspection Jig with Ø14 Check Pin">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">INSPECTION JIG DIVISION</span> 
+                <h3 class="text-xl font-bold mt-1 mb-2">Plate & Fitting Inspection Jig with Ø14 Check Pin</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat inspeksi kualitas portabel berpresisi tinggi yang dilengkapi dual toggle clamp, check pin terkalibrasi (Ø14 × 15.00), serta blok datum untuk memeriksa akurasi posisi lubang, sudut, dan kontur komponen plate & fitting secara cepat dan zero-defect.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Plate & Fitting Inspection Jig with Ø14 Check Pin', 'INSPECTION JIG DIVISION', 'Anodized Steel Base / Hardened Check Pin / Toggle Clamp', '± 0.01 mm', 'https://cdn.corenexis.com/f/Ff7Lb8dl.jpeg')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Inspection Jig 6 -->
+          <div class="product-item inspectionjig bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <img src="https://cdn.corenexis.com/f/dYOQfPS3.png" class="w-full h-56 object-cover" alt="Digital Scale Precision Inspection Jig (Mitutoyo Integrated)">
+              <div class="p-6 pb-2">
+                <span class="text-xs font-bold text-brand-red">INSPECTION JIG DIVISION</span>
+                <h3 class="text-xl font-bold mt-1 mb-2">Digital Scale Precision Inspection Jig (Mitutoyo Integrated)</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Alat inspeksi kualitas (checking fixture) berpresisi tinggi yang dilengkapi digital linear gauge Mitutoyo Absolute Digimatic, dual toggle clamp, dan blok datum terkalibrasi untuk membaca variasi panjang maupun posisi komponen secara akurat dan zero-defect.</p>
+              </div>
+            </div>
+            <div class="p-6 pt-3">
+              <button onclick="openProductModal('Digital Scale Precision Inspection Jig (Mitutoyo Integrated)', 'INSPECTION JIG DIVISION', 'Anodized Steel / Tooling Base / Mitutoyo Digital Gauge / Toggle Clamp', '± 0.01 mm', 'https://cdn.corenexis.com/f/dYOQfPS3.png')" class="w-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 py-2.5 rounded-xl font-bold text-sm hover:bg-brand-red dark:hover:bg-brand-red dark:hover:text-white transition-all">
+                Lihat Spesifikasi
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXECUTIVE BOARD -->
+    <div id="executive-board" class="tab-content py-16">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-brand-red font-bold uppercase tracking-widest text-xs">Jajaran Kepemimpinan</span>
+          <h1 class="text-4xl font-extrabold mt-2 mb-4">Executive Board & Manajemen</h1>
+          <p class="text-gray-500 dark:text-gray-400">Pemimpin berpengalaman yang mengarahkan inovasi dan keberlanjutan PT Kishi Manufaktur Indonesia.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 text-center p-6">
+            <h3 class="text-xl font-bold">Ade Kusnadi</h3>
+            <p class="text-sm text-brand-red font-semibold mb-3">President Director</p>
+          </div>
+
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 text-center p-6">
+            <h3 class="text-xl font-bold">Lukman</h3>
+            <p class="text-sm text-brand-red font-semibold mb-3">Vice President Director</p>
+          </div>
+
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 text-center p-6">
+            <h3 class="text-xl font-bold">Roni Nurhadi</h3>
+            <p class="text-sm text-brand-red font-semibold mb-3">Director of Manufacturing</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: FACTORY FACILITIES (5 FASILITAS) -->
+    <div id="factory-facilities" class="tab-content py-16">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-brand-red font-bold uppercase tracking-widest text-xs">Infrastruktur</span>
+          <h1 class="text-4xl font-extrabold mt-2 mb-4">Fasilitas Pabrik</h1>
+          <p class="text-gray-500 dark:text-gray-400">Pabrik PT Kishi Manufaktur Indonesia berlokasi di Jalan Raya Setu-Serang RT 002. Kp. Cikedokan, Cibening, Kec. Setu, Kabupaten Bekasi, Jawa Barat 17530</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Fasilitas 1 -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700">
+            <img src="https://cdn.corenexis.com/f/eVSYJ7xM.png" class="w-full h-64 object-cover" alt="Storage Area">
+            <div class="p-6">
+              <h3 class="text-2xl font-bold mb-2">Factory Building </h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mb-4"></p>
+              <div class="flex items-center space-x-2 text-xs font-semibold text-brand-red">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fasilitas 2 -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700">
+            <img src="https://cdn.corenexis.com/f/GNwvSeI6.png" class="w-full h-64 object-cover" alt="Stamping Press">
+            <div class="p-6">
+              <h3 class="text-2xl font-bold mb-2">Lobby Area</h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mb-4"></p>
+              <div class="flex items-center space-x-2 text-xs font-semibold text-brand-red">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fasilitas 3 -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700">
+            <img src="https://cdn.corenexis.com/f/OAXvTnlh.png" class="w-full h-64 object-cover" alt="CNC Machining Center">
+            <div class="p-6">
+              <h3 class="text-2xl font-bold mb-2">Work Area</h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mb-4"></p>
+              <div class="flex items-center space-x-2 text-xs font-semibold text-brand-red">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fasilitas 5 -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700">
+            <img src="https://cdn.corenexis.com/f/cAevxKm1.png" class="w-full h-64 object-cover" alt="Die-Casting Workshop">
+            <div class="p-6">
+              <h3 class="text-2xl font-bold mb-2">Meeting Room</h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mb-4"></p>
+              <div class="flex items-center space-x-2 text-xs font-semibold text-brand-red">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 8: CORPORATE VALUES -->
+    <div id="corporate-values" class="tab-content py-16">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <h1 class="text-4xl font-extrabold mb-6 text-center">Visi & Misi Perusahaan</h1>
+        <p class="text-gray-500 text-center mb-12">Menjadi mitra utama manufaktur presisi berkelas dunia dengan mengutamakan kualitas, inovasi, dan keselamatan kerja.</p>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-md border">
+            <h3 class="text-xl font-bold mb-2 text-brand-red">VISI</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Menjadi perusahaan manufaktur yang unggul, terpercaya, dan berdaya saing global dalam menghasilkan produk, komponen, dan solusi industri melalui kualitas, presisi, inovasi, teknologi, dan pelayanan terbaik.</p>
+          </div>
+          <div class="p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-md border">
+            <h3 class="text-xl font-bold mb-2 text-brand-red">MISI</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Menghasilkan produk dan komponen industri bermutu tinggi dengan kualitas global untuk mencapai kepuasan pelanggan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 9: HUBUNGI KAMI -->
+    <div id="contact-us" class="tab-content py-16">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-brand-red font-bold uppercase tracking-widest text-xs">Layanan Informasi & Bisnis</span>
+          <h1 class="text-4xl font-extrabold mt-2 mb-4">Hubungi PT Kishi Manufaktur Indonesia</h1>
+          <p class="text-gray-500 dark:text-gray-400">Tim profesional kami siap melayani pertanyaan kemitraan, penawaran harga, dan kunjungan pabrik.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700 text-center hover:-translate-y-2 transition-all">
+            <div class="w-16 h-16 bg-green-500/10 text-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <i data-lucide="message-square" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">WhatsApp Official</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Respon cepat untuk pertanyaan layanan bisnis & penawaran komponen.</p>
+            <a href="https://wa.me/628561714148?text=Halo%20PT%20Kishi%20Manufaktur%20Indonesia,%20saya%20ingin%20mengajukan%20pertanyaan." target="_blank" class="inline-flex items-center space-x-2 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-full transition-all w-full justify-center">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Chat Via WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700 text-center hover:-translate-y-2 transition-all">
+            <div class="w-16 h-16 bg-brand-red/10 text-brand-red rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <i data-lucide="mail" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Email Perusahaan</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Kirimkan proposal kemitraan atau spesifikasi teknis komponen.</p>
+            <a href="mailto:kmi_kishi@yahoo.com?subject=Inquiry%20Kemitraan%20PT%20Kishi" class="inline-flex items-center space-x-2 bg-brand-red hover:bg-brand-darkred text-white font-bold px-6 py-3 rounded-full transition-all w-full justify-center">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Kirim Email Resmi</span>
+            </a>
+          </div>
+
+          <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700 text-center hover:-translate-y-2 transition-all">
+            <div class="w-16 h-16 bg-blue-500/10 text-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <i data-lucide="map-pin" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Lokasi Pabrik</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Jalan Raya Setu-Serang RT 002. Kp. Cikedokan, Cibening, Kec. Setu, Kabupaten Bekasi, Jawa Barat 17530</p>
+            <a href="https://maps.app.goo.gl/9RurHuQyrPn2BsuT6" target="_blank" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-full transition-all w-full justify-center">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span>Buka di Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PRODUCT SPECIFICATION MODAL LIGHTBOX -->
+  <div id="product-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl relative border border-gray-100 dark:border-gray-700 animate-fadeIn">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 bg-black/50 text-white p-2 rounded-full hover:bg-black">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <div class="grid md:grid-cols-2">
+        <img id="modal-img" src="" class="w-full h-80 md:h-full object-cover" alt="Detail Produk">
+        <div class="p-8 space-y-4">
+          <span id="modal-division" class="text-xs font-bold text-brand-red">DIVISION</span>
+          <h3 id="modal-title" class="text-2xl font-bold">Nama Produk</h3>
+          <div class="space-y-3 text-sm pt-2">
+            <div class="flex justify-between border-b py-2 gap-2">
+              <span class="text-gray-500 shrink-0">Material :</span>
+              <span id="modal-material" class="font-bold text-right"></span>
+            </div>
+            <div class="flex justify-between border-b py-2">
+              <span class="text-gray-500">Toleransi Presisi:</span>
+              <span id="modal-tolerance" class="font-bold text-brand-red"></span>
+            </div>
+          </div>
+          <button onclick="closeProductModal(); switchTab('contact-us');" class="w-full bg-brand-red hover:bg-brand-darkred text-white py-3 rounded-xl font-bold text-sm mt-4 shadow-lg transition-all flex items-center justify-center space-x-2">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Minta Penawaran</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-16 border-t border-gray-800">
+    <div class="container mx-auto px-6 grid md:grid-cols-3 gap-12">
+      <div class="space-y-4">
+        <div class="flex items-center space-x-3">
+          <img src="https://cdn.corenexis.com/f/Yk0Durc0.png" alt="KISHI MANUFAKTUR" class="w-16 h-16">
+          <div>
+            <span class="font-bold text-white text-lg block">PT KISHI MANUFAKTUR INDONESIA</span>
+            <span class="text-[11px] font-semibold text-brand-red tracking-wide block mt-0.5">MACHINING • JIG INSPECTION • JIG WELDING • CF • PABRIKASI • DIES • MOLD • STAMPING</span>
+          </div>
+        </div>
+        <p class="text-sm text-gray-400">Penyedia komponen otomotif dan plat cetak logam presisi berteknologi tinggi di Indonesia.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-4">Navigasi Utama</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" onclick="switchTab('corporate-values')" class="hover:text-white">Visi & Misi Perusahaan</a></li>
+          <li><a href="#" onclick="switchTab('product-showcase')" class="hover:text-white">Showcase Produk</a></li>
+          <li><a href="#" onclick="switchTab('factory-facilities')" class="hover:text-white">Fasilitas Pabrik</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-4">Kontak Cepat</h4>
+        <p class="text-sm text-gray-400 mb-2">Jalan Raya Setu-Serang RT 002. Kp. Cikedokan, Cibening, Kec. Setu, Kabupaten Bekasi, Jawa Barat 17530</p>
+        <p class="text-sm text-gray-400 mb-2">WhatsApp: +62 856-1714-148</p>
+        <p class="text-sm text-gray-400">Email: kmi_kishi@yahoo.com</p>
+      </div>
+    </div>
+    <div class="container mx-auto px-6 mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
+      &copy; 2026 PT Kishi Manufaktur Indonesia. Hak Cipta Dilindungi Undang-Undang.
+    </div>
+  </footer>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    lucide.createIcons();
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function switchTab(tabId) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+
+      const target = document.getElementById(tabId);
+      if (target) {
+        target.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('#hero-slider .slide');
+    
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.style.opacity = i === index ? '1' : '0'
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    setInterval(nextSlide, 5000);
+
+    function filterProducts(category, btnElement) {
+      const items = document.querySelectorAll('.product-item');
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (btnElement) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.remove('bg-brand-red', 'text-white');
+          btn.classList.add('bg-gray-200', 'dark:bg-gray-700');
+        });
+        btnElement.classList.remove('bg-gray-200', 'dark:bg-gray-700');
+        btnElement.classList.add('bg-brand-red', 'text-white');
+      }
+    }
+
+    function openProductModal(title, division, material, tolerance, imgSrc) {
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-division').innerText = division;
+      document.getElementById('modal-material').innerText = material;
+      document.getElementById('modal-tolerance').innerText = tolerance;
+      document.getElementById('modal-img').src = imgSrc;
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      document.getElementById('search-input').focus();
+    }
+
+    function closeSearchModal() {
+      document.getElementById('search-modal').classList.add('hidden');
+    }
+
+    function handleSearch(event) {
+      const query = event.target.value.toLowerCase();
+      const resultsContainer = document.getElementById('search-results');
+      resultsContainer.innerHTML = '';
+
+      if (query.length < 2) return;
+
+      const keywords = [
+        { text: 'Showcase Produk & Spesifikasi (Stamping, Die-Casting, CF, Jig Welding, Inspection Jig)', tab: 'product-showcase' },
+        { text: 'Fasilitas Pabrik & Plant', tab: 'factory-facilities' },
+        { text: 'Executive Board', tab: 'executive-board' },
+        { text: 'Visi & Misi Perusahaan', tab: 'corporate-values' },
+        { text: 'Hubungi Kami (WhatsApp, Email & Maps)', tab: 'contact-us' }
+      ];
+
+      const matches = keywords.filter(k => k.text.toLowerCase().includes(query));
+      matches.forEach(m => {
+        const item = document.createElement('div');
+        item.className = 'p-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg cursor-pointer font-semibold text-sm';
+        item.innerText = m.text;
+        item.onclick = () => {
+          closeSearchModal();
+          switchTab(m.tab);
+        };
+        resultsContainer.appendChild(item);
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').innerText = message;
+      toast.classList.remove('opacity-0', 'translate-y-20', 'pointer-events-none');
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-20', 'pointer-events-none');
+      }, 4000);
+    }
+
+    function changeLanguage(lang) {
+      showToast(`Bahasa diubah ke ${lang}`);
+    }
+  </script>
+</body>
+</html>
